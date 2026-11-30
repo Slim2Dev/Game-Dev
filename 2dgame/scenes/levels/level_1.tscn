@@ -3,3 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://llm75f5utvab" path="res://scenes/levels/base_level.tscn" id="1_ksju7"]
 
 [node name="LevelRoot" unique_id=126786382 instance=ExtResource("1_ksju7")]
+
+[node name="TileMapLayer_Decorations" parent="." index="1" unique_id=1310702441]
+tile_map_data = PackedByteArray()
+
+[node name="Player" parent="." index="2" unique_id=194701790]
+position = Vector2(116, 679)
