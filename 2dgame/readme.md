@@ -3,7 +3,8 @@
 A 2D action RPG prototype built in **Godot (GDScript)**, following the [@CodeWithRuss](https://www.youtube.com/@CodingWithRuss) tutorial.
 
 - **Tutorial Playlist:** [YouTube Playlist](https://youtube.com/playlist?list=PLjcN1EyupaQkpgVN3CEeaetxxCrxo4F7v&si=El9C5MOm9SUckzO5)
-- **Art Assets:** [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack)
+- **Art Assets:** [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) & [Cute Fantasy RPG](https://kenmi-art.itch.io/cute-fantasy-rpg)
+
 
 ---
 
