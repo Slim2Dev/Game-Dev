@@ -213,3 +213,18 @@ func _on_sight_body_exited(body: Node2D) -> void:
 		target = null
 		animated_sprite_2d.play("idle")
 ```
+
+## Current Progress & Next Steps
+
+- **TileMap & Custom Level Bases:** Completed the `TileMapLayer` tutorial and created custom base layouts for multiple levels (including winding dirt paths, transition/exit triggers, and water/island terrain).
+- **Area-Based Level Switching:** Implemented level switching triggered via area entry.
+- **Up Next:** Add more environmental details/decorations to each level, set up collisions on objects like trees and rocks, and then polish the scripts.
+
+### Level Bases 
+
+- **Level 1:** Winding dirt path across grass with a central circular/trigger zone, player start on the left, and an exit transition on the right.
+  ![Level_1](readme-assets/level1.png)
+- **Level 2:** Expanded grass-and-dirt layout featuring a wider clearing, side branches, and an upper exit transition.
+  ![Level_2](readme-assets/level2.png)
+- **Level 3:** Water-surrounded island layout with multiple landmasses connected/framed by water and a bottom entry/transition path.
+  ![Level_3](readme-assets/level3.png)
