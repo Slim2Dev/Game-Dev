@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nkb1adft4ix"
-path="res://.godot/imported/LifeBarMiniProgress.png-f0c67b6feea4d93c12989269a597e03e.ctex"
+uid="uid://d3f30v2ju4wdn"
+path="res://.godot/imported/Oak_Tree_Small.png-a21e66c2e4d7b979e3490c1c8a7d0598.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/LifeBarMiniProgress.png"
-dest_files=["res://.godot/imported/LifeBarMiniProgress.png-f0c67b6feea4d93c12989269a597e03e.ctex"]
+source_file="res://assets/images/tileset/Oak_Tree_Small.png"
+dest_files=["res://.godot/imported/Oak_Tree_Small.png-a21e66c2e4d7b979e3490c1c8a7d0598.ctex"]
 
 [params]
 
