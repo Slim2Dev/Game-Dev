@@ -152,7 +152,7 @@ func update_hitbox_offset() -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_attacking and body.name.begins_with("Slime"):
 		body.take_damage(strength, position)
-```[cite: 4]
+```
 
 ### Enemy (`CharacterBody2D`)
 ```gdscript
