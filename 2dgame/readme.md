@@ -234,6 +234,6 @@ func _on_sight_body_exited(body: Node2D) -> void:
   ### Level Details, Collisions & Showcase
 - **Detailed Levels & Collisions:** Added environmental details/decorations across the levels and set up collisions on obstacles such as trees and rocks.
 - **Gameplay Showcase:**
-[Watch updated levels showcase](https://github.com/user-attachments/assets/c448d270-a07c-4202-b035-b86af8b7113f)
+[Watch updated levels showcase](https://github.com/user-attachments/assets/3e5d4f8d-6e21-4074-a773-aa5e451e1b7d)
 
 
