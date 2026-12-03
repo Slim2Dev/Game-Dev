@@ -229,3 +229,11 @@ func _on_sight_body_exited(body: Node2D) -> void:
   ![Level_2](readme-assets/level2.png)
 - **Level 3:** Water-surrounded island layout with multiple landmasses connected/framed by water and a bottom entry/transition path.
   ![Level_3](readme-assets/level3.png)
+
+
+  ### Level Details, Collisions & Showcase
+- **Detailed Levels & Collisions:** Added environmental details/decorations across the levels and set up collisions on obstacles such as trees and rocks.
+- **Gameplay Showcase:**
+[Watch updated levels showcase](https://github.com/user-attachments/assets/3e5d4f8d-6e21-4074-a773-aa5e451e1b7d)
+
+
