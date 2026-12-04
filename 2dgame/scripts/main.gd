@@ -9,9 +9,9 @@ var current_level_root: Node = null
 func _ready() -> void:
 	current_level_root = get_node("LevelRoot")
 	_load_level(level)
-#
+# ----------------------
 #	LEVEL MANAGEMENT
-# 
+# ----------------------
 
 
 func _load_level(level_number: int) -> void:
@@ -28,8 +28,8 @@ func _load_level(level_number: int) -> void:
 func _setup_level(level_root: Node) -> void: 
 	
 	# Connect Player
-	
 	var player = level_root.get_node("Player")
+	$HUD.set_player(player)
 	player.died.connect(_on_player_died)
 	
 	# Connect Exit 
@@ -37,9 +37,9 @@ func _setup_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
-#
+# ----------------------
 #	Signal Handlers
-#
+# ----------------------
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

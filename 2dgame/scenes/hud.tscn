@@ -1,9 +1,41 @@
 [gd_scene format=3 uid="uid://ctp4hpibongvk"]
 
 [ext_resource type="Script" uid="uid://bc1rq4268fy4y" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://dnxto18yer5ii" path="res://assets/images/UI/Heart_full.png" id="2_oo0fn"]
 
 [node name="HUD" type="CanvasLayer" unique_id=422934540]
 script = ExtResource("1_ahhtf")
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=1970395626]
+offset_left = 16.0
+offset_right = 112.0
+offset_bottom = 16.0
+scale = Vector2(3, 3)
+
+[node name="Heart1" type="TextureRect" parent="Hearts" unique_id=1015529239]
+layout_mode = 2
+texture = ExtResource("2_oo0fn")
+stretch_mode = 2
+
+[node name="Heart2" type="TextureRect" parent="Hearts" unique_id=369321380]
+layout_mode = 2
+texture = ExtResource("2_oo0fn")
+stretch_mode = 2
+
+[node name="Heart3" type="TextureRect" parent="Hearts" unique_id=409689312]
+layout_mode = 2
+texture = ExtResource("2_oo0fn")
+stretch_mode = 2
+
+[node name="Heart4" type="TextureRect" parent="Hearts" unique_id=1707156549]
+layout_mode = 2
+texture = ExtResource("2_oo0fn")
+stretch_mode = 2
+
+[node name="Heart5" type="TextureRect" parent="Hearts" unique_id=998216433]
+layout_mode = 2
+texture = ExtResource("2_oo0fn")
+stretch_mode = 2
 
 [node name="FadeOverlay" type="ColorRect" parent="." unique_id=892574687]
 modulate = Color(1, 1, 1, 0)
