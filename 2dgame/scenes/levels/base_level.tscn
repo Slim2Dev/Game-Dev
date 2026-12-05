@@ -237,3 +237,5 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1183986884]
 shape = SubResource("RectangleShape2D_h4ce7")
+
+[node name="Items" type="Node2D" parent="." unique_id=1310334315]
