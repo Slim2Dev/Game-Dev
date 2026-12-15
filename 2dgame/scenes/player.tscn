@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://006sjdwvw1uw" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://b8410rcn0mq57" path="res://assets/images/player/Player.png" id="1_v0iea"]
 [ext_resource type="AudioStream" uid="uid://b5wyios64g0oo" path="res://assets/audio/whoosh.wav" id="3_qhqgy"]
-[ext_resource type="AudioStream" uid="uid://m8upmjbf1dtq" path="res://assets/audio/player_damage.wav" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://bdx02fxljtutp" path="res://assets/audio/player_damage.wav" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -423,10 +423,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
-size = Vector2(13.25, 8)
+size = Vector2(12, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(15, 15)
+size = Vector2(17.5, 25.25)
 
 [node name="Player" type="CharacterBody2D" unique_id=194701790]
 scale = Vector2(4, 4)
@@ -434,10 +434,10 @@ script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=782730552]
 sprite_frames = SubResource("SpriteFrames_vq3lt")
-animation = &"dying"
+animation = &"idle_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=981146052]
-position = Vector2(0.625, 5)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_dqkch")
 
 [node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=774688131]
@@ -453,6 +453,7 @@ collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1968705537]
+position = Vector2(1.25, 0.375)
 shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=508405811]

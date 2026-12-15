@@ -53,10 +53,18 @@ func _die() -> void:
 	$CollisionShape2D.set_deferred("disabled", true)
 	$Sight/CollisionShape2D.set_deferred("disabled", true)
 	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
+	
 	# Drop health pickup
 	
 	if randf() <= DROP_CHANCE:
 		drop_item()
+	
+	# Remove slime from the level 
+	
+	visible = false 
+	
+	# add fade animation 
+	
 	
 func _on_sight_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

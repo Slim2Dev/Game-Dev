@@ -37,6 +37,12 @@ func _setup_level(level_root: Node) -> void:
 	var exit = level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
+		
+	# Connect Return Exit 
+	
+	var return_exit = level_root.get_node_or_null("Return_Exit")
+	if return_exit: 
+		return_exit.body_entered.connect(_on_return_exit_body_entered)
 # ----------------------
 #	Signal Handlers
 # ----------------------
@@ -45,6 +51,13 @@ func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		level += 1 
 		call_deferred("_load_level", level)
+		
+func _on_return_exit_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		level -= 1
+		call_deferred("_load_level", level)
+		
+		# Add a way for a player to have its base location changed as he comes back to previous level
 
 
 func _on_player_died() -> void:

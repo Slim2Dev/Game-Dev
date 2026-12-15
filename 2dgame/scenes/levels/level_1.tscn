@@ -19,3 +19,9 @@ position = Vector2(558, 1261)
 
 [node name="Slime2" parent="Enemies" parent_id_path=PackedInt32Array(252065870) index="1" unique_id=772526314 instance=ExtResource("2_6iamk")]
 position = Vector2(1860, 464)
+
+[node name="CollisionShape2D" parent="Exit" parent_id_path=PackedInt32Array(978623499) index="0" unique_id=1183986884]
+position = Vector2(0, 1.5)
+
+[node name="CollisionShape2D" parent="Return_Exit" parent_id_path=PackedInt32Array(1141283640) index="0" unique_id=1763704519]
+position = Vector2(-230, 374)
