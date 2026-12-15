@@ -236,4 +236,28 @@ func _on_sight_body_exited(body: Node2D) -> void:
 - **Gameplay Showcase:**
 [Watch updated levels showcase](https://github.com/user-attachments/assets/3e5d4f8d-6e21-4074-a773-aa5e451e1b7d)
 
+### Polishing the Game
+
+- **Audio & Sound Effects:** Swapped in new background music that better matches the visual tone and atmosphere, and trimmed the `player_hurt` sound effect so it no longer drags out.
+  - **Audio Source:** [New Background Music on Freesound](https://freesound.org/people/nicorico_120/sounds/858160/)
+ 
+- **Collision & Hitbox Tuning:** Expanded the player's attack hitbox for better feel and tightened the player's hurtbox so getting hit feels fair when playing cleanly.
+  - **Before:** ![Hitboxes Before](readme-assets/hitboxes_before.png)
+  - **After:** ![Hitboxes After](readme-assets/hitboxes_after.png)
+ 
+- **Enemy Cleanup on Defeat:** Figured out how to properly remove defeated slimes after checking the Godot documentation.
+  - **Implementation:** ![Slime Remove](readme-assets/slime_remove.png)
+  - **Before:** ![Slime defeat before](readme-assets/slime_before.gif)
+  - **After:** ![Slime defeat after](readme-assets/slime_after.gif)
+ 
+- **Returning to Previous Levels:** Added support for traveling back to earlier levels, with a few known issues to iron out next:
+  1. Returning to a previous level currently places the player back at that level's original spawn point.
+  2. Previously defeated slimes resurrect when reloading the level.
+  - **Current Behavior:** ![Previous Level Load](readme-assets/previous_level_load.gif)
+  - *Planned fix:* Save the player's coordinates right as they step onto an exit and restore them when returning, alongside persisting defeated-enemy state.
+
+
+
+
+
 
