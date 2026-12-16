@@ -2,9 +2,10 @@
 
 A 2D action RPG prototype built in **Godot (GDScript)**, following the [@CodeWithRuss](https://www.youtube.com/@CodingWithRuss) tutorial.
 
-- **Tutorial Playlist:** [YouTube Playlist](https://youtube.com/playlist?list=PLjcN1EyupaQkpgVN3CEeaetxxCrxo4F7v&si=El9C5MOm9SUckzO5)
-- **Art Assets:** [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) & [Cute Fantasy RPG](https://kenmi-art.itch.io/cute-fantasy-rpg)
-
+| Resource | Link |
+| :--- | :--- |
+| **Tutorial Playlist** | [YouTube Playlist](https://youtube.com/playlist?list=PLjcN1EyupaQkpgVN3CEeaetxxCrxo4F7v&si=El9C5MOm9SUckzO5) |
+| **Art Assets** | [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) & [Cute Fantasy RPG](https://kenmi-art.itch.io/cute-fantasy-rpg) |
 
 ---
 
@@ -156,6 +157,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 ```
 
 ### Enemy (`CharacterBody2D`)
+
 ```gdscript
 extends CharacterBody2D
 
@@ -223,17 +225,47 @@ func _on_sight_body_exited(body: Node2D) -> void:
 
 ### Level Bases 
 
-- **Level 1:** Winding dirt path across grass with a central circular/trigger zone, player start on the left, and an exit transition on the right.
-  ![Level_1](readme-assets/level1.png)
-- **Level 2:** Expanded grass-and-dirt layout featuring a wider clearing, side branches, and an upper exit transition.
-  ![Level_2](readme-assets/level2.png)
-- **Level 3:** Water-surrounded island layout with multiple landmasses connected/framed by water and a bottom entry/transition path.
-  ![Level_3](readme-assets/level3.png)
+| Level | Description | Preview |
+| :--- | :--- | :--- |
+| **Level 1** | Winding dirt path across grass with a central circular/trigger zone, player start on the left, and an exit transition on the right. | ![Level_1](readme-assets/level1.png) |
+| **Level 2** | Expanded grass-and-dirt layout featuring a wider clearing, side branches, and an upper exit transition. | ![Level_2](readme-assets/level2.png) |
+| **Level 3** | Water-surrounded island layout with multiple landmasses connected/framed by water and a bottom entry/transition path. | ![Level_3](readme-assets/level3.png) |
 
-
-  ### Level Details, Collisions & Showcase
+### Level Details, Collisions & Showcase
 - **Detailed Levels & Collisions:** Added environmental details/decorations across the levels and set up collisions on obstacles such as trees and rocks.
 - **Gameplay Showcase:**
 [Watch updated levels showcase](https://github.com/user-attachments/assets/3e5d4f8d-6e21-4074-a773-aa5e451e1b7d)
 
+### Polishing the Game
 
+#### Audio & Sound Effects
+Swapped in new background music that better matches the visual tone and atmosphere, and trimmed the `player_hurt` sound effect so it no longer drags out.
+- **Audio Source:** [New Background Music on Freesound](https://freesound.org/people/nicorico_120/sounds/858160/)
+
+#### Collision & Hitbox Tuning
+Expanded the player's attack hitbox for better feel and tightened the player's hurtbox so getting hit feels fair when playing cleanly.
+
+| Before | After |
+| :---: | :---: |
+| ![Hitboxes Before](readme-assets/hitboxes_before.png) | ![Hitboxes After](readme-assets/hitboxes_after.png) |
+
+#### Enemy Cleanup on Defeat
+Found a way to remove/hide defeated slimes from the level after reading a bit of Godot documentation.
+
+```gdscript
+# Remove slime from the level
+visible = false
+```
+
+| Before | After |
+| :---: | :---: |
+| ![Slime defeat before](readme-assets/slime_before.gif) | ![Slime defeat after](readme-assets/slime_after.gif) |
+
+#### Returning to Previous Levels
+Added support for traveling back to earlier levels, with a few known issues to iron out next:
+1. Returning to a previous level currently places the player back at that level's original spawn point.
+2. Previously defeated slimes resurrect when reloading the level.
+
+![Previous Level Load](readme-assets/previous_level_load.gif)
+
+> *Planned fix:* Save the player's coordinates right as they step onto an exit and restore them when returning, alongside persisting defeated-enemy state.
