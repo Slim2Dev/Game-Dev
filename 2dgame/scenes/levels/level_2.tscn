@@ -28,4 +28,4 @@ position = Vector2(1566, 401)
 position = Vector2(1887, -31)
 
 [node name="CollisionShape2D" parent="Return_Exit" parent_id_path=PackedInt32Array(1141283640) index="0" unique_id=1763704519]
-position = Vector2(-148, 1182.25)
+position = Vector2(-165, 1177)

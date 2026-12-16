@@ -15,4 +15,5 @@ position = Vector2(-5, 2)
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1816993270]
 stream = ExtResource("4_jyhfs")
+volume_db = -11.664
 autoplay = true

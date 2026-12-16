@@ -212,7 +212,7 @@ sources/2 = SubResource("TileSetAtlasSource_qhwlw")
 size = Vector2(64, 193)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_53c65"]
-size = Vector2(92, 207.5)
+size = Vector2(80.5, 76.875)
 
 [node name="LevelRoot" type="Node2D" unique_id=126786382]
 y_sort_enabled = true
@@ -246,5 +246,5 @@ shape = SubResource("RectangleShape2D_h4ce7")
 [node name="Return_Exit" type="Area2D" parent="." unique_id=1141283640]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Return_Exit" unique_id=1763704519]
-position = Vector2(-392, 929)
+position = Vector2(-405.25, 894.5625)
 shape = SubResource("RectangleShape2D_53c65")
