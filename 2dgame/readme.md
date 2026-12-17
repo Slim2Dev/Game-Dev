@@ -262,10 +262,60 @@ visible = false
 | ![Slime defeat before](readme-assets/slime_before.gif) | ![Slime defeat after](readme-assets/slime_after.gif) |
 
 #### Returning to Previous Levels
-Added support for traveling back to earlier levels, with a few known issues to iron out next:
-1. Returning to a previous level currently places the player back at that level's original spawn point.
-2. Previously defeated slimes resurrect when reloading the level.
+Added support for traveling back to earlier levels, and fixed the return spawn position issue (while preventing the player from immediately re-triggering the exit on spawn):
+- **Fixed:** Returning to a previous level now restores the player to their saved exit coordinates and locks the exit trigger until they step out of it (`exit_locked` unlocked via `body_exited`).
+- **Known issue remaining:** Previously defeated slimes still resurrect when reloading the level.
 
-![Previous Level Load](readme-assets/previous_level_load.gif)
+| Before | After |
+| :---: | :---: |
+| ![Previous Level Load](readme-assets/previous_level_load.gif) | ![Fixed Level Return](readme-assets/fixed_level_return.gif) |
 
-> *Planned fix:* Save the player's coordinates right as they step onto an exit and restore them when returning, alongside persisting defeated-enemy state.
+**Adjusted code:**
+
+```gdscript
+var is_returning: bool = false
+var exit_locked: bool = false
+```
+
+```gdscript
+func _load_level(level_number: int) -> void:
+	if current_level_root:
+		current_level_root.queue_free()
+
+	# Change level
+	var level_path = "res://scenes/levels/level_%s.tscn" % level_number
+	current_level_root = load(level_path).instantiate()
+	add_child(current_level_root)
+	if(is_returning == true):
+		current_level_root.get_node("Player").set_global_position(saved_location)
+		exit_locked = true
+		is_returning = false
+	current_level_root.name = "LevelRoot"
+	_setup_level(current_level_root)
+```
+
+```gdscript
+if exit:
+	exit.body_exited.connect(_on_exit_body_exited)
+```
+
+```gdscript
+func _on_exit_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		if(exit_locked == false):
+			saved_location = body.get_global_position()
+			level += 1
+			call_deferred("_load_level", level)
+
+func _on_exit_body_exited(body: Node2D) -> void:
+	if body.name == "Player":
+		exit_locked = false
+
+func _on_return_exit_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		level -= 1
+		is_returning = true
+		call_deferred("_load_level", level)
+```
+
+> *Planned fix:* Persist defeated-enemy state so slimes stay gone when returning to a level.
