@@ -14,6 +14,8 @@ position = Vector2(-5, 2)
 [node name="HUD" parent="." unique_id=422934540 instance=ExtResource("3_jyhfs")]
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1816993270]
+position = Vector2(1210, 968)
 stream = ExtResource("4_jyhfs")
 volume_db = -11.664
 autoplay = true
+max_distance = 4096.0
